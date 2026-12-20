@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "plugins": [
+    {
+      "id": "anythingide.game-development",
+      "version": "1.0.0",
+      "manifestPath": "templates/game-development.json"
+    },
+    {
+      "id": "anythingide.ai-vibe-coder",
+      "version": "1.0.0",
+      "manifestPath": "templates/ai-vibe-coder.json"
+    },
+    {
+      "id": "anythingide.web-app",
+      "version": "1.0.0",
+      "manifestPath": "templates/web-app.json"
+    }
+  ]
+}

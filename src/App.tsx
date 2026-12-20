@@ -1,8 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { EditorManager } from "./editor/EditorManager";
 import { EditorPane } from "./components/EditorPane";
+import { PluginManager } from "./components/PluginManager";
 import { WorkspaceTree } from "./components/WorkspaceTree";
+import { createEntry, writeFile } from "./lib/commands";
 import { languageForPath } from "./lib/languages";
+import type { PluginFile, PluginManifest } from "./plugins/pluginTypes";
 import { useEditorState } from "./state/useEditorState";
 
 function fuzzyScore(query: string, value: string): number | null {
@@ -93,8 +96,10 @@ export default function App() {
   const manager = useMemo(() => new EditorManager(), []);
   const [cursor, setCursor] = useState({ line: 1, column: 1 });
   const [quickSwitcher, setQuickSwitcher] = useState(false);
+  const [pluginManagerOpen, setPluginManagerOpen] = useState(false);
   const knownTabs = useRef(new Set<string>());
   const activeTab = editor.activeTab;
+  const activeProfile = editor.plugins.find((plugin) => plugin.enabled)?.manifest;
   const onChange = editor.updateContent;
   const onCursor = useCallback((line: number, column: number) => {
     setCursor({ line, column });
@@ -146,10 +151,61 @@ export default function App() {
     void editor.openPath(path);
   };
 
+  const installPlugin = (manifest: PluginManifest, source: "bundled" | "local") => {
+    const previous = editor.plugins.find((plugin) => plugin.manifest.id === manifest.id);
+    if (previous?.manifest.version === manifest.version) return;
+    if (previous && !window.confirm(`Replace ${manifest.name} ${previous.manifest.version} with ${manifest.version}?`)) {
+      return;
+    }
+    editor.setPlugins((current) => [
+      ...current.filter((plugin) => plugin.manifest.id !== manifest.id),
+      { manifest, enabled: false, source },
+    ]);
+  };
+
+  const togglePlugin = (id: string) => {
+    const enabling = editor.plugins.some((plugin) => plugin.manifest.id === id && !plugin.enabled);
+    editor.setPlugins((current) => current.map((plugin) => ({
+      ...plugin,
+      enabled: plugin.manifest.id === id ? enabling : enabling ? false : plugin.enabled,
+    })));
+  };
+
+  const applyStarterFiles = async (files: PluginFile[]) => {
+    if (!editor.workspace) {
+      editor.reportError(new Error("Open a workspace before adding starter files."));
+      return;
+    }
+    const root = editor.workspace.replace(/[\\/]+$/, "");
+    const existingPaths = new Set(editor.workspaceFiles.map((path) => path.toLowerCase()));
+    const conflicts = files
+      .map((file) => file.path)
+      .filter((name) =>
+        existingPaths.has(`${root}/${name}`.toLowerCase()) ||
+        existingPaths.has(`${root}\\${name}`.toLowerCase()),
+      );
+    if (conflicts.length > 0) {
+      editor.reportError(new Error(`Starter files already exist in the workspace: ${conflicts.join(", ")}.`));
+      return;
+    }
+    if (!window.confirm(`Create ${files.length} starter file${files.length === 1 ? "" : "s"} in this workspace?\n\n${files.map((file) => file.path).join("\n")}`)) {
+      return;
+    }
+    try {
+      for (const file of files) {
+        const path = await createEntry(editor.workspace, file.path, false);
+        await writeFile(path, file.content, "LF");
+      }
+      await editor.refreshWorkspace();
+    } catch (reason) {
+      editor.reportError(reason);
+    }
+  };
+
   return (
     <main className="app-shell">
       <header className="toolbar">
-        <div className="brand"><span className="brand-mark">A</span><strong>AnythingIDE</strong></div>
+        <div className="brand"><span className="brand-mark">A</span><strong>{activeProfile?.name ?? "AnythingIDE"}</strong></div>
         <div className="toolbar-actions">
           <button onClick={editor.newFile} title="New file (Ctrl+N)" type="button">New</button>
           <button onClick={() => void editor.openFileDialog()} title="Open file (Ctrl+O)" type="button">Open</button>
@@ -164,6 +220,13 @@ export default function App() {
             title="Toggle minimap"
             type="button"
           >Minimap</button>
+          <button
+            aria-pressed={pluginManagerOpen}
+            className={pluginManagerOpen ? "pressed" : ""}
+            onClick={() => setPluginManagerOpen(true)}
+            title="Customize this IDE with plugins"
+            type="button"
+          >Plugins</button>
         </div>
         <span className="toolbar-spacer" />
         <button className="shortcut-button" onClick={() => setQuickSwitcher(true)} title="Quick Open (Ctrl+P)" type="button">⌕ <kbd>Ctrl P</kbd></button>
@@ -220,8 +283,8 @@ export default function App() {
             ) : (
               <div className="welcome">
                 <div className="welcome-icon">A</div>
-                <h1>AnythingIDE</h1>
-                <p>A focused, lightweight place to work with text.</p>
+                <h1>{activeProfile?.name ?? "AnythingIDE"}</h1>
+                <p>{activeProfile?.profile?.tagline ?? "A focused, lightweight place to work with text."}</p>
                 <div className="welcome-actions">
                   <button onClick={editor.newFile} type="button">New file <kbd>Ctrl N</kbd></button>
                   <button onClick={() => void editor.openFileDialog()} type="button">Open file <kbd>Ctrl O</kbd></button>
@@ -258,6 +321,18 @@ export default function App() {
           files={quickFiles}
           onChoose={chooseQuickFile}
           onClose={() => setQuickSwitcher(false)}
+        />
+      )}
+      {pluginManagerOpen && (
+        <PluginManager
+          installed={editor.plugins}
+          onApplyFiles={applyStarterFiles}
+          onClose={() => setPluginManagerOpen(false)}
+          onError={editor.reportError}
+          onInstall={installPlugin}
+          onRemove={(id) => editor.setPlugins((current) => current.filter((plugin) => plugin.manifest.id !== id))}
+          onToggle={togglePlugin}
+          workspace={editor.workspace}
         />
       )}
     </main>

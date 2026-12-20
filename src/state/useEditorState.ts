@@ -9,6 +9,8 @@ import {
   writeFile,
 } from "../lib/commands";
 import type { AppSettings, EditorTab, Eol } from "../types";
+import type { InstalledPlugin } from "../plugins/pluginTypes";
+import { validateInstalledPlugins } from "../plugins/pluginUtils";
 import { restoreOpenTab, serializeOpenTabs } from "./tabPersistence";
 
 const defaultSettings: AppSettings = {
@@ -18,6 +20,7 @@ const defaultSettings: AppSettings = {
   activeTab: null,
   recentWorkspaces: [],
   minimapEnabled: true,
+  plugins: [],
   windowBounds: null,
 };
 
@@ -44,6 +47,7 @@ export function useEditorState() {
   const [workspaceFiles, setWorkspaceFiles] = useState<string[]>([]);
   const [recentWorkspaces, setRecentWorkspaces] = useState<string[]>([]);
   const [minimapEnabled, setMinimapEnabled] = useState(true);
+  const [plugins, setPlugins] = useState<InstalledPlugin[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
   const [settingsLoaded, setSettingsLoaded] = useState(false);
@@ -84,6 +88,12 @@ export function useEditorState() {
         setWorkspace(restoredWorkspace);
         setRecentWorkspaces(settings.recentWorkspaces);
         setMinimapEnabled(settings.minimapEnabled);
+        try {
+          setPlugins(validateInstalledPlugins(settings.plugins ?? []));
+        } catch (reason) {
+          reportError(reason);
+          setPlugins([]);
+        }
         if (restoredWorkspace) {
           try {
             setWorkspaceFiles(await listWorkspaceFiles(restoredWorkspace));
@@ -154,10 +164,11 @@ export function useEditorState() {
         activeTab: activeTab?.id ?? null,
         recentWorkspaces,
         minimapEnabled,
+        plugins,
       }).catch(reportError);
     }, 350);
     return () => window.clearTimeout(saveTimer.current);
-  }, [activeId, minimapEnabled, ready, recentWorkspaces, reportError, settingsLoaded, tabs, workspace]);
+  }, [activeId, minimapEnabled, plugins, ready, recentWorkspaces, reportError, settingsLoaded, tabs, workspace]);
 
   const updateContent = useCallback((id: string, content: string) => {
     setTabs((current) => current.map((tab) => {
@@ -297,6 +308,7 @@ export function useEditorState() {
     minimapEnabled,
     openFileDialog,
     openPath,
+    plugins,
     openWorkspaceDialog,
     ready,
     refreshWorkspace,
@@ -305,6 +317,7 @@ export function useEditorState() {
     saveActive,
     saveTab,
     setMinimapEnabled,
+    setPlugins,
     updateContent,
     setActiveId,
     setWorkspace,

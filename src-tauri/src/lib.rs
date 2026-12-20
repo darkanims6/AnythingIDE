@@ -1,4 +1,5 @@
 use serde::{Deserialize, Serialize};
+use serde_json::Value;
 use std::{
     fs,
     path::{Component, Path, PathBuf},
@@ -8,6 +9,10 @@ use tauri::{Manager, PhysicalPosition, PhysicalSize, State, WindowEvent};
 
 fn default_minimap_enabled() -> bool {
     true
+}
+
+fn default_plugins() -> Value {
+    serde_json::json!([])
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -21,6 +26,8 @@ struct AppSettings {
     recent_workspaces: Vec<String>,
     #[serde(default = "default_minimap_enabled")]
     minimap_enabled: bool,
+    #[serde(default = "default_plugins")]
+    plugins: Value,
     window_bounds: Option<WindowBounds>,
 }
 
@@ -33,6 +40,7 @@ impl Default for AppSettings {
             active_tab: None,
             recent_workspaces: Vec::new(),
             minimap_enabled: true,
+            plugins: default_plugins(),
             window_bounds: None,
         }
     }

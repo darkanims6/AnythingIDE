@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "anythingide.ai-vibe-coder",
+  "name": "AI Vibe Coder",
+  "version": "1.0.0",
+  "author": "AnythingIDE",
+  "description": "Turn a rough idea into a clear, iterative coding brief with human review.",
+  "kind": "profile",
+  "capabilities": [],
+  "profile": {
+    "tagline": "Start with an idea, keep the human in the loop.",
+    "codingInstructions": "Work as an AI-assisted coding partner. Clarify the desired outcome, inspect existing code before proposing changes, and make the smallest coherent implementation. State assumptions, explain important trade-offs, and verify changes with focused checks. Never claim a test or action succeeded unless it was actually run.",
+    "starterFiles": [
+      {
+        "path": "AI_INSTRUCTIONS.md",
+        "content": "# AI coding instructions\n\n## Goal\n\nDescribe the result you want in plain language.\n\n## Working agreements\n\n- Inspect the existing project before changing it.\n- Ask before making broad or irreversible changes.\n- Prefer small, reviewable steps.\n- Run focused checks and report what actually passed.\n"
+      },
+      {
+        "path": "IDEA.md",
+        "content": "# Idea brief\n\n## What I want to build\n\n## Who it is for\n\n## The smallest useful first version\n\n## Constraints and open questions\n"
+      }
+    ]
+  }
+}

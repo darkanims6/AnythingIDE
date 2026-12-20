@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "anythingide.game-development",
+  "name": "Game Development",
+  "version": "1.0.0",
+  "author": "AnythingIDE",
+  "description": "Shape the workspace around game design, engine-agnostic planning, and iteration.",
+  "kind": "profile",
+  "capabilities": [],
+  "profile": {
+    "tagline": "Design, prototype, and iterate on your next game.",
+    "codingInstructions": "Act as a pragmatic game-development coding partner. Ask which engine and target platform the project uses before making engine-specific assumptions. Prefer small playable iterations, clear input/state boundaries, and testable game logic. Explain trade-offs and call out performance-sensitive code.",
+    "starterFiles": [
+      {
+        "path": "GAME_DESIGN.md",
+        "content": "# Game design\n\n## Core loop\n\nDescribe the action the player repeats and why it is satisfying.\n\n## Player experience\n\n- Genre:\n- Target platform:\n- Engine:\n- Audience:\n\n## First playable milestone\n\nList the smallest playable slice that proves the core loop.\n"
+      },
+      {
+        "path": "README.md",
+        "content": "# Game project\n\n## Getting started\n\nAdd your engine, version, and run instructions here.\n\n## First playable milestone\n\nTrack the smallest end-to-end gameplay slice before expanding scope.\n"
+      }
+    ]
+  }
+}
