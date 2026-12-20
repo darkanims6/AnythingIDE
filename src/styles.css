@@ -347,3 +347,55 @@ kbd {
 .switcher-results button[aria-selected="true"] { background: #2b3040; }
 .switcher-results small { overflow: hidden; color: #8c929f; text-overflow: ellipsis; white-space: nowrap; }
 .switcher-hint { padding: 8px 12px; border-top: 1px solid #2d3038; color: #828895; font-size: 10px; }
+
+.plugin-backdrop { align-items: flex-start; overflow-y: auto; padding: 6vh 0 30px; }
+.plugin-manager {
+  display: flex;
+  width: min(790px, calc(100vw - 48px));
+  max-height: 86vh;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #393d49;
+  border-radius: 10px;
+  background: #191c23;
+  box-shadow: 0 18px 70px #000b;
+}
+.plugin-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; padding: 21px 22px 16px; }
+.plugin-header h2 { margin: 0 0 7px; color: #e5e7ee; font-size: 17px; font-weight: 600; }
+.plugin-header p { margin: 0; color: #969ca9; font-size: 11px; }
+.plugin-close { width: 28px; height: 28px; border: 0; border-radius: 5px; background: transparent; color: #9da2ae; cursor: pointer; font-size: 19px; }
+.plugin-close:hover { background: #2a2e38; color: white; }
+.plugin-tabs { display: flex; align-items: center; gap: 5px; padding: 0 16px 12px; border-bottom: 1px solid #2a2e37; }
+.plugin-tabs button, .plugin-footer button, .plugin-card-actions button {
+  padding: 7px 10px;
+  border: 1px solid #353945;
+  border-radius: 5px;
+  background: #20232b;
+  color: #c4c8d2;
+  cursor: pointer;
+  font-size: 10px;
+}
+.plugin-tabs button:hover, .plugin-footer button:hover, .plugin-card-actions button:hover { border-color: #555e7d; color: white; }
+.plugin-tabs button[aria-current="page"] { border-color: #474f70; background: #282d40; color: #d7dcff; }
+.plugin-tabs > span { flex: 1; }
+.plugin-tabs .plugin-import, .plugin-card-actions .plugin-primary { border-color: #535d87; background: #303752; color: #dbe0ff; }
+.plugin-file-input { display: none; }
+.plugin-community { padding: 10px 22px; border-bottom: 1px solid #282c35; color: #8f95a1; font-size: 10px; }
+.plugin-community a { color: #b4c0ff; }
+.plugin-list { display: grid; flex: 1; gap: 10px; overflow-y: auto; padding: 15px 18px; }
+.plugin-card { padding: 14px; border: 1px solid #2d313b; border-radius: 7px; background: #1d2027; }
+.plugin-card-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.plugin-card-heading h3 { margin: 0 0 5px; color: #e1e4eb; font-size: 13px; font-weight: 600; }
+.plugin-meta { color: #858b98; font-size: 9px; }
+.plugin-badge { padding: 4px 7px; border: 1px solid #3b3f49; border-radius: 20px; color: #a4a9b5; font-size: 9px; white-space: nowrap; }
+.plugin-badge.is-enabled { border-color: #3e6651; background: #21352b; color: #a5d6b4; }
+.plugin-description { margin: 11px 0 9px; color: #b4b8c2; font-size: 11px; line-height: 1.5; }
+.plugin-tagline { margin: 0 0 8px; color: #aeb8ec; font-size: 10px; }
+.plugin-guidance { color: #aeb4c0; font-size: 10px; }
+.plugin-guidance summary { cursor: pointer; }
+.plugin-guidance pre { max-height: 150px; overflow: auto; padding: 9px; border-radius: 5px; background: #15171c; color: #b9bfcc; font: 10px/1.5 "Segoe UI", sans-serif; white-space: pre-wrap; }
+.plugin-card-actions { display: flex; justify-content: flex-end; gap: 7px; margin-top: 12px; }
+.plugin-card-actions button:disabled { opacity: .4; cursor: default; }
+.plugin-card-actions .plugin-remove { color: #e3a8a8; }
+.plugin-empty { padding: 22px; color: #969ca9; text-align: center; font-size: 11px; line-height: 1.6; }
+.plugin-footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 11px 18px; border-top: 1px solid #2a2e37; color: #858b98; font-size: 9px; }

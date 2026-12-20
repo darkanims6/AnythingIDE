@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "anythingide.web-app",
+  "name": "Web App",
+  "version": "1.0.0",
+  "author": "AnythingIDE",
+  "description": "A focused profile for building and shipping web applications.",
+  "kind": "profile",
+  "capabilities": [],
+  "profile": {
+    "tagline": "Build a web app in clear, shippable slices.",
+    "codingInstructions": "Act as a senior web application developer. Confirm the framework and existing conventions before introducing dependencies. Consider accessibility, responsive behavior, validation, and error states. Keep changes focused and include meaningful verification.",
+    "starterFiles": [
+      {
+        "path": "PRODUCT_BRIEF.md",
+        "content": "# Product brief\n\n## Problem\n\n## Users\n\n## Core user journey\n\n## First release scope\n\n## Success measures\n"
+      },
+      {
+        "path": "README.md",
+        "content": "# Web application\n\n## Development\n\nDocument the install, development, test, and production build commands for this project.\n"
+      }
+    ]
+  }
+}

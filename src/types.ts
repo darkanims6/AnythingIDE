@@ -1,3 +1,5 @@
+import type { InstalledPlugin } from "./plugins/pluginTypes";
+
 export type Eol = "LF" | "CRLF";
 
 export interface EditorTab {
@@ -33,5 +35,6 @@ export interface AppSettings {
   activeTab: string | null;
   recentWorkspaces: string[];
   minimapEnabled: boolean;
+  plugins: InstalledPlugin[];
   windowBounds: { x: number; y: number; width: number; height: number } | null;
 }
