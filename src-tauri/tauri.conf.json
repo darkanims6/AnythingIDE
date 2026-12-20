@@ -1,0 +1,40 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "AnythingIDE",
+  "version": "0.1.0",
+  "identifier": "dev.anythingide.editor",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "AnythingIDE",
+        "width": 1280,
+        "height": 820,
+        "minWidth": 800,
+        "minHeight": 560,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' asset: data:; font-src 'self' data:; connect-src ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis", "msi"],
+    "category": "DeveloperTool",
+    "shortDescription": "A lightweight desktop text editor",
+    "fileAssociations": [
+      {
+        "ext": ["txt", "md", "rs", "ts", "tsx", "js", "jsx", "json", "html", "css", "py", "toml", "yaml", "yml", "c", "cpp", "h", "hpp", "sql", "xml"],
+        "name": "Text file",
+        "role": "Editor"
+      }
+    ]
+  }
+}
