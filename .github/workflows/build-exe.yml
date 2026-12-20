@@ -13,11 +13,13 @@ jobs:
   windows-exe:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - uses: dtolnay/rust-toolchain@stable
@@ -30,8 +32,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          tagName: ${{ github.ref_name }}
-          releaseName: "AnythingIDE ${{ github.ref_name }}"
-          releaseBody: "Windows installer build for AnythingIDE."
-          releaseDraft: false
-          prerelease: false
+          tagName: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'v0.1.0-test' }}
+          releaseName: "AnythingIDE ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'v0.1.0-test' }}"
+          releaseDraft: true
+          prerelease: true
