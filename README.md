@@ -87,6 +87,32 @@ Create a desktop package with:
 npm run tauri build
 ```
 
+### App icons
+
+The Tauri bundle requires `src-tauri/icons/` (PNG, ICO, and ICNS). If the folder is missing, generate a starter set that matches the editor theme with:
+
+```sh
+python scripts/generate_icons.py
+```
+
+The script is pure standard-library Python with no dependencies, and it skips itself if the icons already exist. When you have real branding, replace the starter icons with:
+
+```sh
+npx tauri icon path/to/logo.png
+```
+
+which writes a full icon set into `src-tauri/icons/`.
+
+## Releases
+
+The [Build EXE workflow](.github/workflows/build-exe.yml) builds Windows NSIS and MSI installers with `tauri-apps/tauri-action` whenever a `v*` tag is pushed:
+
+```sh
+git tag v1.5 && git push origin v1.5
+```
+
+The workflow installs Node 22 and Python, generates the app icons if they are missing, caches Rust dependencies with `Swatinem/rust-cache`, and then builds the installers. The result is uploaded to a draft pre-release named after the tag - review it on the Releases page and publish it when you are ready. You can also trigger the workflow manually from the Actions tab (`workflow_dispatch`), which creates a `v0.1.0-test` draft.
+
 ## Keyboard shortcuts
 
 | Shortcut | Action |
@@ -117,6 +143,9 @@ plugins/
 src-tauri/
   src/lib.rs        Native filesystem and settings commands
   tauri.conf.json   Desktop window and security configuration
+  icons/            App icons (generated, see "App icons")
+scripts/
+  generate_icons.py  Stdlib-only icon generator for CI and first builds
 docs/
   STARTER.md        Setup, feature, and extension notes
 ```
